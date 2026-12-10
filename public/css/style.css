@@ -299,3 +299,64 @@ tr.unknown td, tr.unknown th { opacity: .55; }
 }
 @media (min-width: 1201px) { .nav a { padding: .6rem .55rem; font-size: .95rem; } .site-header .wrap { max-width: 1240px; } }
 @media print { .caveat { color: #333 !important; } h1 { font-size: 18pt; } }
+
+/* ---------- For Review page (clinical edition) ---------- */
+.review-top { max-width: 900px; }
+.review-meta dl { margin: 0 0 1rem; display: grid; gap: .45rem; }
+.review-meta dl > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .8rem; }
+.review-meta dt { color: var(--accent); font-weight: 600; }
+.review-meta dd { margin: 0; }
+.review-dl { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 .5rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 520px) { .review-meta dl > div { grid-template-columns: 1fr; gap: 0; } }
+
+.review-doc-wrap { max-width: 900px; }
+.review-doc {
+  background: #f6f1e6; color: #1d1d1f; border-radius: var(--radius); padding: clamp(1.2rem, 4vw, 3rem);
+  font-family: Cambria, Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.55;
+  margin-bottom: 2rem;
+}
+.review-doc p { margin: 0 0 .75em; }
+.review-doc a { color: #5a4416; overflow-wrap: anywhere; }
+.review-doc h2, .review-doc h3, .review-doc h4 { color: #1f3a5f; font-family: Cambria, Georgia, "Times New Roman", serif; text-transform: none; letter-spacing: 0; font-weight: 700; scroll-margin-top: 84px; }
+.review-doc h2.doc-h1 { font-size: 1.7rem; margin: 2.2rem 0 .8rem; padding-top: .6rem; border-top: 1px solid #d8cfbd; }
+.review-doc h3.doc-h2 { font-size: 1.35rem; margin: 1.6rem 0 .5rem; }
+.review-doc h4.doc-h3 { font-size: 1.15rem; color: #333; margin: 1.3rem 0 .5rem; }
+.review-doc .doc-contents-h { font-size: 1.7rem; margin: 1.6rem 0 .8rem; }
+.review-doc .doc-contents-h strong { font-weight: 700; }
+.review-doc [id] { scroll-margin-top: 84px; }
+.review-doc .doc-titlepage { text-align: center; padding: 1.5rem 0 1rem; }
+.review-doc .tp-title { font-size: clamp(1.7rem, 4.5vw, 2.5rem); font-weight: 700; color: #1f3a5f; line-height: 1.15; margin-bottom: .6rem; }
+.review-doc .tp-title strong { font-weight: 700; }
+.review-doc .tp-sub { font-size: 1.35rem; color: #404040; margin-bottom: 2.2rem; }
+.review-doc .tp-author { font-size: 1.1rem; margin-bottom: 2.4rem; }
+.review-doc .tp-edition, .review-doc .tp-fund { color: #555; }
+.review-doc .tp-edition { font-size: 1rem; }
+.review-doc .tp-fund { font-size: .92rem; margin-top: 1rem; }
+.review-doc .doc-toc { display: flex; align-items: baseline; gap: .4rem; margin: .15rem 0; }
+.review-doc .doc-toc.lvl1 { font-weight: 700; margin-top: .55rem; }
+.review-doc .doc-toc.lvl2 { padding-left: 1.4rem; font-size: .98rem; }
+.review-doc .doc-toc a { text-decoration: none; color: #1d1d1f; }
+.review-doc .doc-toc a:hover { text-decoration: underline; }
+.review-doc .doc-toc .dots { flex: 1; border-bottom: 1px dotted #8a8272; transform: translateY(-.25em); min-width: 1.5rem; }
+.review-doc .doc-toc .pg { font-variant-numeric: tabular-nums; }
+.review-doc ul.doc-list { margin: .2rem 0 .9rem; padding-left: 1.6rem; }
+.review-doc ul.doc-list li { margin: 0 0 .35rem; }
+.review-doc p.doc-num { padding-left: 1.6rem; text-indent: -1.6rem; margin-bottom: .5rem; }
+.review-doc p.doc-caption { font-family: Calibri, Carlito, "Segoe UI", sans-serif; font-weight: 700; color: #1f3a5f; font-size: .98rem; margin: 1.2rem 0 .4rem; }
+.review-doc p.doc-ref { padding-left: 2rem; text-indent: -2rem; font-size: .98rem; margin-bottom: .5rem; }
+.review-doc .table-scroll { overflow-x: auto; margin: .3rem 0 1.1rem; -webkit-overflow-scrolling: touch; }
+.review-doc table.doc-table { width: 100%; border-collapse: collapse; font-size: .93rem; line-height: 1.4; background: #fff; }
+.review-doc table.doc-table th, .review-doc table.doc-table td { border: 1px solid #b9c2cf; padding: .4rem .55rem; vertical-align: top; text-align: left; color: #1d1d1f; }
+.review-doc table.doc-table th { font-weight: 700; }
+.review-doc table.doc-table.has-head tr:first-child th { background: #1f3a5f; color: #fff; }
+.review-doc table.doc-table:not(.has-head) th[scope="row"] { background: #eef2f7; color: #1f3a5f; width: 25%; }
+.review-doc table.doc-table td p { margin: 0 0 .6em; }
+.review-doc table.doc-table td p:last-child { margin-bottom: 0; }
+.review-doc table.doc-box { background: #f3f6fa; }
+.review-doc table.doc-box td { border-color: #b9c2cf; }
+@media (max-width: 640px) {
+  .review-doc table.doc-table { min-width: 560px; }
+  .review-doc table.doc-box { min-width: 0; }
+}
+@media print { .review-doc { background: #fff; color: #000; } }
