@@ -1,0 +1,22 @@
+{
+  "name": "ctap-site",
+  "version": "3.0.0",
+  "description": "The Interior Paradox: CTAP interactive site (chairs, hats, lenses, boxes)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build-content": "node scripts/build-content.js"
+  },
+  "author": "Michael K. Walker",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "better-sqlite3": "13.2.0",
+    "express": "5.3.0",
+    "multer": "2.5.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

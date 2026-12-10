@@ -1,0 +1,10 @@
+node_modules/
+data/
+.env
+*.log
+
+ADMIN_PASSWORD.txt
+*.db
+*.db-wal
+*.db-shm
+.session-secret

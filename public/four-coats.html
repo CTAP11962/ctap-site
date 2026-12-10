@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-coats exercise · The Interior Paradox</title>
+<meta name="description" content="An interactive guide to chairs, hats, lenses, boxes and coats, from The Interior Paradox by Michael K. Walker.">
+<meta name="theme-color" content="#17181a">
+<link rel="icon" href="img/cover-thumb.jpg">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/content-data.js" defer></script>
+<script src="js/coats-data.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="vendor/chart.umd.min.js" defer></script>
+<script src="js/coatkit.js" defer></script>
+<script src="js/four-coats.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">The Interior Paradox<small>Chairs · Hats · Lenses · Boxes · Coats</small></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Main"><ul><li><a href="index.html">The Tool</a></li><li><a href="coat-check.html">Coat Check</a></li><li><a href="chairs.html">Chair Guide</a></li><li><a href="coats.html">Coats</a></li><li><a href="clinicians.html">For Clinicians</a></li><li><a href="resources.html">Resources</a></li><li><a href="comments.html">Comments</a></li><li><a href="insights.html">Live Insights</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="wrap narrow">
+  <h1>The Four-Coats Exercise</h1>
+  <p class="lead">A structured look at one coat from all four sides. Use it in a session, or as homework between sessions. It takes about ten minutes. <a href="clinicians.html#four-coats">How clinicians can use this</a>.</p>
+  <form id="fc-form" novalidate>
+    <fieldset class="panel"><legend>Setting up</legend>
+      <div class="field"><label for="fc-label">Patient initials or a label <span class="hint">(used to track entries over time; no full names)</span></label><input type="text" id="fc-label" maxlength="40" list="fc-labels" autocomplete="off"><datalist id="fc-labels"></datalist></div>
+      <div class="field"><label for="fc-setting">The situation <span class="hint">(where, and with whom)</span></label><input type="text" id="fc-setting" maxlength="120" placeholder="e.g. Monday team meeting"></div>
+      <fieldset><legend>Using it</legend><div class="chips" id="fc-use">
+        <label class="chip checked"><input type="radio" name="fc-use" value="session" checked> In a session</label>
+        <label class="chip"><input type="radio" name="fc-use" value="homework"> As homework</label></div></fieldset>
+    </fieldset>
+    <fieldset class="panel"><legend>Coat 2: the coat you think you’re wearing</legend>
+      <div class="field" id="fc-self-wrap"><label for="fc-self">Which coat do you think you had on?</label></div>
+      <div class="field"><label for="fc-box">What box is it covering?</label><input type="text" id="fc-box" list="box-list" maxlength="160"><datalist id="box-list"></datalist><p class="small" id="fc-box-hint"></p></div>
+      <div class="field"><label for="fc-layers">Any coats you might have on underneath? <span class="hint">(optional; the room decides which is on top)</span></label><input type="text" id="fc-layers" maxlength="160"></div>
+    </fieldset>
+    <fieldset class="panel"><legend>Coat 4: the coat you think they see</legend>
+      <div class="field"><label for="fc-who">Who are “they”? <span class="hint">(optional)</span></label><input type="text" id="fc-who" maxlength="80" placeholder="e.g. my manager"></div>
+      <div class="field" id="fc-think-wrap"><label for="fc-think">Which coat do you think they see on you?</label></div>
+      <div class="field"><label for="fc-conf">How sure are you?</label><input type="range" id="fc-conf" min="0" max="100" step="10" value="50" aria-describedby="fc-conf-out"><output id="fc-conf-out" for="fc-conf"></output></div>
+    </fieldset>
+    <fieldset class="panel"><legend>Coat 3: the coat others see <span class="hint">(optional: a trusted person)</span></legend>
+      <p>If someone you trust is in the room, hand them the device. They pick the coat they see on you without seeing your answers. Then you compare.</p>
+      <div id="fc-trusted-status" class="note small" hidden></div>
+      <div class="btn-row"><button type="button" class="btn secondary" id="fc-trusted-start">Hand the device to a trusted person</button><button type="button" class="btn small danger" id="fc-trusted-clear" hidden>Remove their answer</button></div>
+      <p class="small muted">Pick someone who likes you, and be ready for an answer you didn’t expect. Only ask where the relationship can bear an honest answer.</p>
+    </fieldset>
+    <fieldset class="panel"><legend>Coat 1: the coat you’re actually wearing <span class="hint">(optional)</span></legend>
+      <p class="small">Nobody can see this one directly, not even you. Fill this in only if there’s real evidence: feedback from several people, a recording, or how people reliably respond.</p>
+      <div class="field" id="fc-worn-wrap"><label for="fc-worn">Best guess from the evidence</label></div>
+      <div class="field"><label for="fc-evidence">What’s the evidence?</label><input type="text" id="fc-evidence" maxlength="200"></div>
+    </fieldset>
+    <fieldset class="panel"><legend>Lens: could a phantom coat be in play?</legend>
+      <p class="small">Tick any that might be adding a coat that isn’t there, or hiding one that is.</p>
+      <div class="compare"><div><h3 class="h4">On me</h3><div id="fc-ph-self" class="check-list"></div></div><div><h3 class="h4">On them</h3><div id="fc-ph-other" class="check-list"></div></div></div>
+    </fieldset>
+    <fieldset class="panel"><legend>Is it a healthy coat?</legend><p class="small">About the coat you think you’re wearing.</p><div id="fc-health"></div></fieldset>
+    <fieldset class="panel"><legend>Next practice step</legend>
+      <div class="field"><label for="fc-step">Step to work on</label><select id="fc-step"></select><p class="small" id="fc-step-text"></p></div>
+      <div class="field"><label for="fc-notes">Notes or homework <span class="hint">(optional)</span></label><textarea id="fc-notes" maxlength="2000"></textarea></div>
+    </fieldset>
+    <div class="btn-row no-print"><button class="btn" type="submit">Show the four coats</button></div>
+    <div class="status error" id="fc-error" role="alert"></div>
+  </form>
+
+  <section id="fc-trusted" class="panel cream" hidden aria-labelledby="fc-trusted-h" tabindex="-1">
+    <h2 id="fc-trusted-h">For the trusted person</h2>
+    <p>Someone has handed you this because they want an honest answer. Their own answers are hidden. There are no wrong answers.</p>
+    <p id="fc-trusted-setting" class="small"></p>
+    <div class="field" id="fc-other-wrap"><label for="fc-other">Which coat do you most often see on them in this situation?</label></div>
+    <div class="field"><label for="fc-other-words">Anything you’d add, in a few words? <span class="hint">(optional)</span></label><input type="text" id="fc-other-words" maxlength="160"></div>
+    <div class="field"><label for="fc-other-who">How do you know them? <span class="hint">(optional, e.g. partner, friend)</span></label><input type="text" id="fc-other-who" maxlength="60"></div>
+    <div class="btn-row"><button type="button" class="btn" id="fc-trusted-done">Done, hand it back</button><button type="button" class="btn secondary" id="fc-trusted-cancel">Cancel</button></div>
+  </section>
+
+  <section id="fc-result" class="panel cream" hidden tabindex="-1" aria-live="polite" aria-labelledby="fc-result-h"></section>
+
+  <section class="panel no-print" aria-labelledby="fc-track-h"><h2 id="fc-track-h">Tracking gaps over time</h2>
+    <div class="field"><label for="fc-track-label">Show entries for</label><select id="fc-track-label"></select></div>
+    <div id="fc-track"></div>
+    <div class="canvas-wrap" id="fc-chart-wrap" hidden><canvas id="fc-chart" role="img" aria-label="Line chart of gap sizes across saved entries"></canvas></div>
+    <p class="small muted">Gap size: 0 = same coat, 1 = a coat from the same group, 2 = a coat from a different group. Saved only in this browser. <a href="history.html">See or delete everything saved</a>.</p>
+  </section>
+  <p class="caveat small" role="note">CTAP is a proposed framework that hasn’t been tested in research yet. This site is an educational self-examination aid, not a diagnostic instrument or a substitute for professional care. In a crisis, call 911 / 999 / 112, or in the US call or text 988.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>For Entertainment Purposes Only.</strong> This site is offered as entertainment and personal reflection, not as medical, psychological, legal, or professional advice.</p>
+    <p>CTAP (Configurational Theory of Affective Postures) © <span id="year">2026</span> Michael K. Walker. From <em>The Interior Paradox: Chairs, Hats, Lenses, and Boxes</em>.</p>
+    <p>CTAP is a proposed framework that hasn’t been tested in research yet. This site is an educational self-examination aid, not a diagnostic instrument or a substitute for professional care. In a crisis call 911 / 999 / 112, in the US call or text 988, or find a line at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+    <p><a href="history.html">My saved data</a> · <a href="clinicians.html">For clinicians</a> · <a href="admin.html">Admin</a></p>
+  </div>
+</footer>
+</body>
+</html>

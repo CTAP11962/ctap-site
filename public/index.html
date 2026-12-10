@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Interior Paradox · CTAP self-examination tool</title>
+<meta name="description" content="An interactive guide to chairs, hats, lenses, boxes and coats, from The Interior Paradox by Michael K. Walker.">
+<meta name="theme-color" content="#17181a">
+<link rel="icon" href="img/cover-thumb.jpg">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/content-data.js" defer></script>
+<script src="js/coats-data.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/tool.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">The Interior Paradox<small>Chairs · Hats · Lenses · Boxes · Coats</small></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">The Tool</a></li><li><a href="coat-check.html">Coat Check</a></li><li><a href="chairs.html">Chair Guide</a></li><li><a href="coats.html">Coats</a></li><li><a href="clinicians.html">For Clinicians</a></li><li><a href="resources.html">Resources</a></li><li><a href="comments.html">Comments</a></li><li><a href="insights.html">Live Insights</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section id="welcome" class="wrap" aria-labelledby="welcome-h">
+  <div class="hero">
+    <div>
+      <p class="kicker">Configurational Theory of Affective Postures</p>
+      <h1 id="welcome-h">The Interior Paradox</h1>
+      <p class="lead">You’re always sitting in some chair. The chair hands you hats: the sentences that come easily. The hats set your lenses: what you notice, remember, and expect. Run that loop enough times and it hardens into a box that collects its own proof. And every box wears a coat: the part other people see.</p>
+      <p>This tool helps you catch the setup you’re in right now, give it a plain name, and find one small way out. It takes about five minutes. Nothing you pick leaves your browser unless you choose to share it.</p>
+      <div class="btn-row">
+        <button class="btn" data-start="self">I am exploring for myself</button>
+        <button class="btn secondary" data-start="clinician">I am a clinician working with a patient</button>
+      </div>
+      <p class="small muted" id="resume-wrap" hidden><button class="btn small secondary" id="resume">Pick up where I left off</button></p>
+    </div>
+    <figure>
+      <img src="img/cover.jpg" width="864" height="1152" alt="Book cover of The Interior Paradox by Michael K. Walker: an old armchair stacked with five hats inside a cracked glass box, with a magnifying glass leaning against it.">
+    </figure>
+  </div>
+  <div class="ornament" aria-hidden="true">✦</div>
+  <section class="panel" aria-labelledby="how-h">
+    <h2 id="how-h">How it works, in 60 seconds</h2>
+    <div class="flow animate" role="img" aria-label="Diagram: Chair leads to Hat, Hat leads to Lens, Lens leads to Box, and the Box wears a Coat that other people see.">
+      <div class="node"><b>Chair</b><span>Body charge, a lean toward action, what feels at stake.</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>Hat</b><span>The sentences that chair makes cheap. If you can quote it, it’s a hat.</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>Lens</b><span>What jumps out, what fades, what you expect.</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>Box</b><span>The loop, run so often it finds its own proof.</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>Coat</b><span>The outside of the box: what other people see.</span></div>
+    </div>
+    <p>You don’t need to get rid of chairs. You need to <strong>see</strong> them, <strong>recognize</strong> them, and <strong>name</strong> them while they’re running, so saying yes stops being automatic.</p>
+  </section>
+  <section class="panel cream" aria-labelledby="coats-h">
+    <p class="kicker">New</p>
+    <h2 id="coats-h">The coats we wear</h2>
+    <p>Everything above happens on the inside. What other people meet is the coat over the box. You wear several at once, the room decides which one is on top, and the coat you think you’re showing isn’t always the one they see.</p>
+    <div class="btn-row">
+      <a class="btn" href="coat-check.html">Take the one-minute coat check</a>
+      <a class="btn secondary" href="coats.html">Read about coats and browse all 43</a>
+      <a class="btn secondary" href="four-coats.html">Four-coats exercise (clinicians and homework)</a>
+    </div>
+  </section>
+  <div class="disclaimer" role="note" aria-labelledby="disc-h">
+  <h3 id="disc-h">Please read: what this is, and what it isn’t</h3>
+  <p>CTAP is a <strong>proposed</strong> framework. It hasn’t been tested in research yet, so treat everything here as an idea to try on, not a finding.</p>
+  <p>This is an educational self-examination aid. It is <strong>not</strong> a diagnostic instrument and <strong>not</strong> a substitute for professional care. Nothing you pick here is a diagnosis.</p>
+  <p><strong>If you are in crisis or thinking about hurting yourself, stop here and get help now:</strong></p>
+  <ul>
+    <li>Emergency: call <strong>911</strong> (US/Canada), <strong>999</strong> (UK), <strong>112</strong> (EU) or your local emergency number.</li>
+    <li>US: call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline). UK &amp; Ireland: Samaritans <strong>116 123</strong>.</li>
+    <li>Anywhere else: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a> lists free, confidential lines by country.</li>
+  </ul>
+</div>
+</section>
+
+<section id="tool" class="wrap" hidden aria-labelledby="tool-h">
+  <h2 id="tool-h" class="sr-only">Self-examination tool</h2>
+  <p class="no-print small muted" id="mode-line"></p>
+  <ol class="progress no-print" id="progress" aria-label="Progress"></ol>
+  <div id="step" tabindex="-1"></div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>For Entertainment Purposes Only.</strong> This site is offered as entertainment and personal reflection, not as medical, psychological, legal, or professional advice.</p>
+    <p>CTAP (Configurational Theory of Affective Postures) © <span id="year">2026</span> Michael K. Walker. From <em>The Interior Paradox: Chairs, Hats, Lenses, and Boxes</em>.</p>
+    <p>CTAP is a proposed framework that hasn’t been tested in research yet. This site is an educational self-examination aid, not a diagnostic instrument or a substitute for professional care. In a crisis call 911 / 999 / 112, in the US call or text 988, or find a line at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+    <p><a href="history.html">My saved data</a> · <a href="clinicians.html">For clinicians</a> · <a href="admin.html">Admin</a></p>
+  </div>
+</footer>
+</body>
+</html>

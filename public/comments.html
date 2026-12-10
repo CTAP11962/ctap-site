@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments · The Interior Paradox</title>
+<meta name="description" content="An interactive guide to chairs, hats, lenses, boxes and coats, from The Interior Paradox by Michael K. Walker.">
+<meta name="theme-color" content="#17181a">
+<link rel="icon" href="img/cover-thumb.jpg">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/content-data.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/comments.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">The Interior Paradox<small>Chairs · Hats · Lenses · Boxes · Coats</small></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Main"><ul><li><a href="index.html">The Tool</a></li><li><a href="coat-check.html">Coat Check</a></li><li><a href="chairs.html">Chair Guide</a></li><li><a href="coats.html">Coats</a></li><li><a href="clinicians.html">For Clinicians</a></li><li><a href="resources.html">Resources</a></li><li><a href="comments.html" aria-current="page">Comments</a></li><li><a href="insights.html">Live Insights</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+
+<div class="wrap narrow">
+  <h1>Comments</h1>
+<div class="server-only-note panel cream" hidden role="note">
+  <h2 class="h3">This page needs the site’s server</h2>
+  <p>You opened the site straight from the folder, so documents, comments and live charts can’t load here. Everything else works without it: the tool, the coat check, the four-coats exercise, the chair guide and the coats gallery.</p>
+  <p>To see this page, start the site (README, step 3) and open <strong>http://localhost:3000</strong>.</p>
+</div>
+  <p class="lead">Tell us how the map fits your life, where it doesn’t, or what you’re wondering about. Tag your comment with the chairs, hats, lenses, or box it’s about, and it shows up in the <a href="insights.html">Live Insights</a> charts for everyone.</p>
+  <p class="small muted">Please don’t post anything that could identify you or someone else. Comments are public. If you’re in crisis, please use the help lines at the bottom of the page instead.</p>
+  <form id="comment-form" class="panel" novalidate>
+    <h2 class="h3">Add a comment</h2>
+    <div class="field"><label for="c-name">Display name <span class="hint">(optional; leave blank to post anonymously)</span></label><input type="text" id="c-name" name="name" maxlength="60" autocomplete="nickname"></div>
+    <div class="field"><label for="c-body">Your comment</label><textarea id="c-body" name="body" maxlength="2000" required aria-describedby="c-count"></textarea><div id="c-count" class="hint small muted">0 / 2000</div></div>
+    <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input type="text" id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <details id="c-meta" class="field"><summary><strong>Tag your comment</strong> <span class="hint">(optional, feeds the live charts)</span></summary>
+      <div id="c-prefill-note" class="note small" hidden>Filled in from your tool result. Change anything you like.</div>
+      <fieldset><legend>Related chair(s) <span class="hint">up to 4</span></legend><div class="chips" id="c-chairs"></div></fieldset>
+      <fieldset><legend>Hat(s)</legend><p class="hint small" id="c-hats-hint">Pick a chair first to see its hats.</p><div class="chips" id="c-hats"></div></fieldset>
+      <fieldset><legend>Lens(es)</legend><p class="hint small" id="c-lenses-hint">Pick a chair first to see its lenses.</p><div class="chips" id="c-lenses"></div></fieldset>
+      <div class="field"><label for="c-box">Box</label><select id="c-box"><option value="">No box</option></select></div>
+    </details>
+    <fieldset><legend>Reaction <span class="hint">(optional)</span></legend><div class="chips" id="c-reaction"></div></fieldset>
+    <fieldset><legend>How well does the map fit you? <span class="hint">(optional, 1 to 5)</span></legend><div class="chips" id="c-rating"></div></fieldset>
+    <button class="btn" type="submit">Post comment</button>
+    <div class="status" id="c-status" role="status" aria-live="polite"></div>
+  </form>
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What people are saying <span class="small muted" id="c-live"></span></h2>
+    <ul class="comment-list" id="comment-list" aria-live="polite"><li class="muted">Loading…</li></ul>
+    <button class="btn secondary" id="more" hidden>Show older comments</button>
+  </section>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>For Entertainment Purposes Only.</strong> This site is offered as entertainment and personal reflection, not as medical, psychological, legal, or professional advice.</p>
+    <p>CTAP (Configurational Theory of Affective Postures) © <span id="year">2026</span> Michael K. Walker. From <em>The Interior Paradox: Chairs, Hats, Lenses, and Boxes</em>.</p>
+    <p>CTAP is a proposed framework that hasn’t been tested in research yet. This site is an educational self-examination aid, not a diagnostic instrument or a substitute for professional care. In a crisis call 911 / 999 / 112, in the US call or text 988, or find a line at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+    <p><a href="history.html">My saved data</a> · <a href="clinicians.html">For clinicians</a> · <a href="admin.html">Admin</a></p>
+  </div>
+</footer>
+</body>
+</html>

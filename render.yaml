@@ -1,0 +1,25 @@
+# Render Blueprint for the CTAP site: ONE paid web service + ONE persistent disk.
+# The SQLite database (comments, resources) and uploaded files live on the disk at /var/data.
+# A persistent disk needs a paid instance and limits the service to a single instance (no scaling out),
+# which is exactly what SQLite wants.
+services:
+  - type: web
+    name: ctap-site
+    runtime: node
+    region: frankfurt
+    plan: starter            # 0.5 CPU / 512 MB, $7/month (Render's "starter" = 0.5c-512mb)
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false          # Never stored in the repo. Typed in (or supplied) when the Blueprint is approved.
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_VERSION
+        value: 22
+    disk:
+      name: ctap-data
+      mountPath: /var/data
+      sizeGB: 1              # $0.25 per GB per month

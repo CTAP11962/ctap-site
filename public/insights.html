@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Insights · The Interior Paradox</title>
+<meta name="description" content="An interactive guide to chairs, hats, lenses, boxes and coats, from The Interior Paradox by Michael K. Walker.">
+<meta name="theme-color" content="#17181a">
+<link rel="icon" href="img/cover-thumb.jpg">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js" defer></script>
+<script src="vendor/chart.umd.min.js" defer></script>
+<script src="js/insights.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">The Interior Paradox<small>Chairs · Hats · Lenses · Boxes · Coats</small></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Main"><ul><li><a href="index.html">The Tool</a></li><li><a href="coat-check.html">Coat Check</a></li><li><a href="chairs.html">Chair Guide</a></li><li><a href="coats.html">Coats</a></li><li><a href="clinicians.html">For Clinicians</a></li><li><a href="resources.html">Resources</a></li><li><a href="comments.html">Comments</a></li><li><a href="insights.html" aria-current="page">Live Insights</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+
+<div class="wrap">
+  <h1>Live Insights</h1>
+<div class="server-only-note panel cream" hidden role="note">
+  <h2 class="h3">This page needs the site’s server</h2>
+  <p>You opened the site straight from the folder, so documents, comments and live charts can’t load here. Everything else works without it: the tool, the coat check, the four-coats exercise, the chair guide and the coats gallery.</p>
+  <p>To see this page, start the site (README, step 3) and open <strong>http://localhost:3000</strong>.</p>
+</div>
+  <p class="lead"><span class="live-dot" id="live-dot" aria-hidden="true"></span><span id="live-text">Connecting…</span> These charts update the moment someone posts a <a href="comments.html">comment</a>. No refresh needed.</p>
+  <div class="stat-cards">
+    <div class="stat"><div class="num" id="s-total">–</div><div class="lbl">Comments</div></div>
+    <div class="stat"><div class="num" id="s-avg">–</div><div class="lbl">Average fit rating (out of 5)</div><div class="small muted" id="s-rated"></div></div>
+    <div class="stat"><div class="num" id="s-top">–</div><div class="lbl">Most mentioned chair</div></div>
+    <div class="stat"><div class="num" id="s-watch">–</div><div class="lbl">People watching now</div></div>
+  </div>
+  <div class="charts">
+    <section class="chart-box" aria-labelledby="ch1-h"><h2 id="ch1-h" class="h3">Most mentioned chairs</h2><div class="canvas-wrap"><canvas id="ch-chairs" role="img" aria-label="Bar chart of most mentioned chairs"></canvas></div><p class="sr-only" id="ch-chairs-text"></p></section>
+    <section class="chart-box" aria-labelledby="ch2-h"><h2 id="ch2-h" class="h3">Reactions</h2><div class="canvas-wrap"><canvas id="ch-reactions" role="img" aria-label="Doughnut chart of reactions"></canvas></div><p class="sr-only" id="ch-reactions-text"></p></section>
+    <section class="chart-box wide" aria-labelledby="ch3-h"><h2 id="ch3-h" class="h3">Comments over the last 30 days</h2><div class="canvas-wrap"><canvas id="ch-time" role="img" aria-label="Line chart of comments per day"></canvas></div><p class="sr-only" id="ch-time-text"></p></section>
+    <section class="chart-box" aria-labelledby="ch4-h"><h2 id="ch4-h" class="h3">Fit ratings</h2><div class="canvas-wrap"><canvas id="ch-ratings" role="img" aria-label="Bar chart of ratings from 1 to 5"></canvas></div><p class="sr-only" id="ch-ratings-text"></p></section>
+    <section class="chart-box" aria-labelledby="ch5-h"><h2 id="ch5-h" class="h3">Most mentioned boxes</h2><div class="canvas-wrap"><canvas id="ch-boxes" role="img" aria-label="Bar chart of most mentioned boxes"></canvas></div><p class="sr-only" id="ch-boxes-text"></p></section>
+    <section class="chart-box" aria-labelledby="hl-h"><h2 id="hl-h" class="h3">Top hats and lenses</h2><div id="top-hl"></div></section>
+    <section class="chart-box" aria-labelledby="feed-h"><h2 id="feed-h" class="h3">Recent activity</h2><ul class="feed" id="feed" aria-live="polite" tabindex="0" aria-label="Recent comments"></ul></section>
+  </div>
+  <p class="small muted" id="updated"></p>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>For Entertainment Purposes Only.</strong> This site is offered as entertainment and personal reflection, not as medical, psychological, legal, or professional advice.</p>
+    <p>CTAP (Configurational Theory of Affective Postures) © <span id="year">2026</span> Michael K. Walker. From <em>The Interior Paradox: Chairs, Hats, Lenses, and Boxes</em>.</p>
+    <p>CTAP is a proposed framework that hasn’t been tested in research yet. This site is an educational self-examination aid, not a diagnostic instrument or a substitute for professional care. In a crisis call 911 / 999 / 112, in the US call or text 988, or find a line at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+    <p><a href="history.html">My saved data</a> · <a href="clinicians.html">For clinicians</a> · <a href="admin.html">Admin</a></p>
+  </div>
+</footer>
+</body>
+</html>
