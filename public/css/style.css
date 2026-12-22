@@ -372,3 +372,11 @@ tr.unknown td, tr.unknown th { opacity: .55; }
 .art-grid .book-art { margin: 0; max-width: none; }
 .art-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.2rem 0 1.4rem; }
 @media (max-width: 800px) { .art-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Four more tabs (Hat Guide, Lens Guide, Box Guide, Shields & Spears): keep the brand from being squeezed, and let the nav wrap onto a second row, lined up to the right. */
+@media (min-width: 1201px) {
+  .site-header .brand { flex-shrink: 0; }
+  .site-header .nav { flex: 1 1 auto; }
+  .site-header .nav ul { justify-content: flex-end; }
+  .site-header .wrap { padding-top: .3rem; padding-bottom: .3rem; }
+}
