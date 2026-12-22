@@ -360,3 +360,15 @@ tr.unknown td, tr.unknown th { opacity: .55; }
   .review-doc table.doc-box { min-width: 0; }
 }
 @media print { .review-doc { background: #fff; color: #000; } }
+
+/* Illustrations from the book, The Interior Paradox (Art by Grok) */
+.book-art { margin: 1.2rem auto 1.6rem; max-width: 640px; }
+.book-art img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #3a3b3f; box-shadow: 0 12px 36px rgba(0,0,0,.45); }
+.book-art figcaption { margin-top: .45rem; font-size: .9rem; color: var(--muted); text-align: center; }
+.book-art .art-credit { display: block; font-size: .78rem; font-style: italic; color: var(--muted); opacity: .85; }
+.book-art-wide { max-width: 760px; }
+.art-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.2rem 0 1.4rem; }
+@media (max-width: 800px) { .art-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.chair-entry .book-art { margin-left: 0; }
+.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+.art-grid .book-art { margin: 0; max-width: none; }
